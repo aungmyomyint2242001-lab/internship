@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        .box {
+            background: rgb(251, 244, 235);
+           
+            max-width: 900px;
+            margin: 50px auto;
+        }
+
+        .head {
+            display: flex;
+            background-color: rgb(10, 24, 24);
+            color: white;
+            padding-bottom: 15px;
+            justify-content: space-between;
+            padding-top: 15px;
+            padding-left: 10px;
+            font-size: 18px;
+        }
+
+        a {
+            text-decoration: none;
+            color: rgb(179, 160, 160);
+            margin-left: 10px;
+            margin-right: 10px;
+        }
+
+        .featurebox {
+            background-color: lightblue;
+            padding: 10px;
+            text-align: center;
+            width: 500px;
+            border-radius: 5px;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 30px;
+            gap: 10px;
+            display: flex;
+        }
+
+        h3 {
+            padding: 5px;
+        }
+
+        .controls {
+            padding: 10px;
+            background-color: aqua;
+            height: 400px;
+            padding-left: 10px;
+            padding-right: 10px;
+            border-radius: 5px;
+            width: 50%;
+        }
+
+        .left label {
+            display: block;
+            margin-bottom: 6px;
+
+        }
+
+        .left select {
+            width: 100%;
+            padding: 10px;
+        }
+
+        .container {
+            display: flex;
+            gap: 5px;
+
+
+        }
+
+        .right {
+            background-color: darkgray;
+            display: flex;
+            justify-content: center;
+            border-radius: 5px;
+            width: 50%;
+            padding: 10px;
+        }
+
+        .Alex {
+            background-color: blue;
+            width: 300px;
+            height: 150px;
+            margin: auto;
+            color: white;
+        }
+
+
+        .b {
+            margin: 5px;
+            background-color: blue;
+            width: 100px;
+            height: 50px;
+            border-radius: 5px;
+            color: white;
+        }
+
+        .a {
+            margin: 5px;
+            background-color: blue;
+            width: 150px;
+            height: 50px;
+            border-radius: 5px;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h1>CSS Utility Simulator</h1>
+        <p>change the inputs below to see how atomic classes combine to build Uls</p>
+        <div class="head">
+            <div><span>MyLogo</span></div>
+            <div>
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+        <div class="feature">
+            <span class="featurebox">Feature1</span>
+            <span class="featurebox">Feature2</span>
+            <span class="featurebox">Feature3</span>
+        </div>
+        <div class="container">
+            <div class="controls">
+                <h3>Utility Controls</h3>
+                <div class="left">
+                    <label for="padding">Padding(Spacing)</label>
+                    <select>
+                        <option>Medium(p-8)</option>
+                    </select>
+                </div>
+
+                <div class="left">
+                    <label for="background">Background Theme(Colors)</label>
+                    <select>
+                        <option>"Primary Blue"</option>
+                    </select>
+                </div>
+
+                <div class="left">
+                    <label for="size">Text Size(Typography)</label>
+                    <select>
+                        <option>"Large(text-xl)</option>
+                    </select>
+                </div>
+
+                <div class="left">
+                    <label for="cornerRadius">Corner Radius(Borders)</label>
+                    <select>
+                        <option>"Square(rounded-none)</option>
+                    </select>
+                </div>
+
+                <div class="left">
+                    <label for="shadow">Shadow(Depth)</label>
+                    <select>
+                        <option>"Square(rounded-none)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="right">
+                <div class="Alex">
+                    <h1>Alex Walker</h1>
+                    <p>Full-Stack Web Developer building awesome things with Tailwind CSS.</p>
+                </div>
+            </div>
+
+        </div>
+        <section>
+            <button class="b">Submit</button>
+            <button class="a">Hover Me Slowly! </button>
+        </section>
+    </div>
+</body>
+
+</html>
