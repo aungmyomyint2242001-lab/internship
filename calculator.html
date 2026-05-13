@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mini Calculator</title>
 
   <style>
-    body{
+    body {
       background: #f2f2f2;
       display: flex;
       justify-content: center;
@@ -15,34 +16,34 @@
       margin-top: 200px;
     }
 
-    .calculator{
+    .calculator {
       background: wheat;
       padding: 25px;
       border-radius: 10px;
       width: 320px;
     }
 
-    h2{
+    h2 {
       text-align: center;
     }
 
-    .container{
+    .container {
       margin-top: 5px;
       display: flex;
       gap: 10px;
-       
+
     }
 
-    select{
+    select {
       padding: 10px;
       font-size: 16px;
     }
 
-    input{
+    input {
       width: 100%;
     }
 
-    button{
+    button {
       width: 100%;
       padding: 12px;
       background: blue;
@@ -52,13 +53,12 @@
       margin-top: 5px;
     }
 
-    .result{
+    .result {
       margin-top: 15px;
       padding: 10px;
       border: 1px solid;
       font-size: 18px;
     }
-    
   </style>
 </head>
 
@@ -92,28 +92,28 @@
 
   <script>
 
-    function add(a, b){
+    function add(a, b) {
       return a + b;
     }
 
-    function subtract(a, b){
+    function subtract(a, b) {
       return a - b;
     }
 
-    function multiply(a, b){
+    function multiply(a, b) {
       return a * b;
     }
 
-    function divide(a, b){
+    function divide(a, b) {
       if (b === 0) throw new Error("Cannot divide by zero!");
       return a / b;
     }
 
-    function module(a, b){
-      return a %b;
+    function module(a, b) {
+      return a % b;
     }
 
-    function calculate(){
+    function calculate() {
 
       let num1 = Number(document.getElementById("num1").value);
       let num2 = Number(document.getElementById("num2").value);
@@ -121,23 +121,23 @@
 
       let result;
 
-      if(operator === "+"){
+      if (operator === "+") {
         result = add(num1, num2);
       }
 
-      else if(operator === "-"){
+      else if (operator === "-") {
         result = subtract(num1, num2);
       }
 
-      else if(operator === "*"){
+      else if (operator === "*") {
         result = multiply(num1, num2);
       }
 
-      else if(operator === "/"){
+      else if (operator === "/") {
         result = divide(num1, num2);
       }
 
-      else if(operator === "%"){
+      else if (operator === "%") {
         result = module(num1, num2);
       }
 
@@ -147,4 +147,5 @@
   </script>
 
 </body>
+
 </html>

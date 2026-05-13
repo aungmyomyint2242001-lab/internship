@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update variables</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+    <div class="bg-gray-200 min-h-screen flex items-center justify-center gap-10">
+
+
+        <div class="bg-white p-6 rounded-lg shadow-md w-full max-w-md">
+            <h2 class="text-xl font-bold text-gray-800">Update Variables</h2>
+
+            <div>
+                <label class="block text-sm font-bold text-blue-900">Name (String):</label>
+                <input id="nameInput" type="text" value="Alex Walker"
+                    class="mt-1 block w-full border-b border-gray-300 bg-transparent focus:border-blue-500 outline-none">
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-blue-900">Age (Number):</label>
+                <input id="ageInput" type="number" value="28"
+                    class="mt-1 block w-full border-b border-gray-300 bg-transparent focus:border-blue-500 outline-none">
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-blue-900">VIP Status (Boolean):</label>
+                <input id="vipToggle" type="checkbox" checked class="mt-2 h-4 w-4">
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold text-blue-900">Card Color:</label>
+                <input id="colorPicker" type="color" value="#ffffff"
+                    class="mt-1 block w-10 h-10 border-none cursor-pointer">
+            </div>
+        </div>
+
+
+        <div class="w-1/3">
+            <h2 class="text-xl font-bold text-gray-800 mb-6">Live DOM Output</h2>
+
+            <div id="userCard"
+                class="p-6 rounded-xl border border-blue-200 shadow-sm transition-all duration-200 min-h-[150px]">
+                <div id="vipBadge"
+                    class="inline-block bg-yellow-400 text-[10px] font-black px-2 py-0.5 rounded-full mb-2">VIP MEMBER
+                </div>
+                <h3 id="displayName" class="text-xl font-bold text-blue-900">Alex Walker</h3>
+                <p id="displayAge" class="text-gray-500 text-sm mt-1">Age: 28</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+
+        const nameInput = document.getElementById('nameInput');
+        const ageInput = document.getElementById('ageInput');
+        const vipToggle = document.getElementById('vipToggle');
+        const colorPicker = document.getElementById('colorPicker');
+
+        const displayName = document.getElementById('displayName');
+        const displayAge = document.getElementById('displayAge');
+        const vipBadge = document.getElementById('vipBadge');
+        const userCard = document.getElementById('userCard');
+
+
+        function updateDOM() {
+            displayName.innerText = nameInput.value || '---';
+            displayAge.innerText = `Age: ${ageInput.value}`;
+
+
+            vipBadge.style.display = vipToggle.checked ? 'inline-block' : 'none';
+
+
+            userCard.style.backgroundColor = colorPicker.value;
+        }
+
+
+        nameInput.addEventListener('input', updateDOM);
+        ageInput.addEventListener('input', updateDOM);
+        vipToggle.addEventListener('change', updateDOM);
+        colorPicker.addEventListener('input', updateDOM);
+    </script>
+</body>
+
+</html>

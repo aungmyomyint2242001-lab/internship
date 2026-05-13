@@ -24,7 +24,7 @@
     }
 
     .calculator {
-      width: 280px;
+      width: 300px;
       background: #fff;
       padding: 20px;
       border-radius: 25px;
@@ -53,20 +53,23 @@
       border-radius: 50%;
       font-size: 20px;
       cursor: pointer;
-      background: #aabfe0;
+      background: #eef3fb;
     }
 
     .operator {
-      color: #d44a7d;
+      color: darkgreen;
+    }
+
+    .o {
+      color: red;
     }
 
     .equal {
-      background: #aabfe0;
-      color: #d44a7d;
-      border-radius: 5px;
+      background: darkgreen;
+      color: white;
       width: 100%;
-      height: 45px;
-      margin-top: 5px;
+      border-radius: 5px;
+      height: 50px;
     }
   </style>
 
@@ -75,10 +78,10 @@
 <body>
 
   <div class="calculator">
-    <input type="text" class="display" id="display" value="0" readonly>
+    <input type="text" class="display" id="display" value="0">
 
     <div class="buttons">
-      <button class="operator" data-value="C">C</button>
+      <button class="o" data-value="C">C</button>
       <button class="operator" data-value="DEL">⌫</button>
       <button class="operator" data-value="%">%</button>
       <button class="operator" data-value="/">÷</button>
@@ -108,59 +111,140 @@
   </div>
 
   <script>
+
     const display = document.getElementById("display");
     const buttons = document.querySelectorAll("button");
 
+    display.focus();
+
+    // ===== FORMAT =====
+    function formatNumber(value) {
+      let parts = value.split(".");
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      return parts.join(".");
+    }
+
+    function unformat(value) {
+      return value.replace(/,/g, "");
+    }
+
+    // ===== CLICK =====
     buttons.forEach(button => {
+
       button.addEventListener("click", () => {
 
-        const value = button.dataset.value;
+        let value = button.dataset.value;
+        display.focus();
 
+        let rawValue = unformat(display.value);
+
+        // ===== CLEAR =====
         if (value === "C") {
           display.value = "0";
         }
 
+        // ===== DELETE (CURSOR) =====
         else if (value === "DEL") {
 
           let cursorPos = display.selectionStart;
 
-          if (cursorPos > 0) {
+          rawValue =
+            rawValue.slice(0, cursorPos - 1) +
+            rawValue.slice(cursorPos);
 
-            display.value =
-              display.value.slice(0, cursorPos - 1) +
-              display.value.slice(cursorPos);
+          if (rawValue === "") rawValue = "0";
 
-            display.setSelectionRange(cursorPos - 1, cursorPos - 1);
-          }
+          display.value = formatNumber(rawValue);
 
-          if (display.value === "") {
-            display.value = "0";
-          }
+          display.setSelectionRange(cursorPos - 1, cursorPos - 1);
         }
 
+        // ===== EQUAL =====
         else if (value === "=") {
+
           try {
-            display.value = eval(display.value);
+
+            // auto multiply fix (IMPORTANT)
+            rawValue = rawValue
+              .replace(/\)\(/g, ")*(")
+              .replace(/(\d)\(/g, "$1*(")
+              .replace(/\)(\d)/g, ")*$1");
+
+            let result = eval(rawValue);
+
+            if (!isFinite(result)) {
+              display.value = "Can't divide by zero";
+            } else {
+              display.value = formatNumber(result.toString());
+            }
+
           } catch {
             display.value = "Error";
           }
         }
 
+        // ===== PERCENT =====
         else if (value === "%") {
-          display.value = (parseFloat(display.value) / 100).toString();
+
+          let result = parseFloat(rawValue) / 100;
+          display.value = formatNumber(result.toString());
         }
 
+        // ===== NORMAL INPUT =====
         else {
-          if (display.value === "0") {
-            display.value = value;
-          } else {
-            display.value += value;
+
+          let lastChar = rawValue.slice(-1);
+          let operators = "+-*/";
+
+          // ===== DOT (only one per number) =====
+          if (value === ".") {
+
+            let parts = rawValue.split(/[+\-*/()]/);
+            let currentNumber = parts[parts.length - 1];
+
+            if (!currentNumber.includes(".")) {
+
+              if (
+                rawValue === "0" ||
+                operators.includes(lastChar) ||
+                lastChar === "("
+              ) {
+                rawValue += "0.";
+              } else {
+                rawValue += ".";
+              }
+            }
           }
+
+          // ===== OPERATORS (no repeat) =====
+          else if (operators.includes(value)) {
+
+            if (
+              !operators.includes(lastChar) &&
+              lastChar !== "." &&
+              lastChar !== "("
+            ) {
+              rawValue += value;
+            }
+          }
+
+          // ===== NUMBERS =====
+          else {
+
+            if (rawValue === "0") rawValue = value;
+            else rawValue += value;
+          }
+
+          display.value = formatNumber(rawValue);
         }
 
       });
+
     });
+
   </script>
+
+
 
 </body>
 
