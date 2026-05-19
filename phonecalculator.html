@@ -117,7 +117,7 @@
 
     display.focus();
 
-    // ===== FORMAT =====
+
     function formatNumber(value) {
       let parts = value.split(".");
       parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -128,7 +128,7 @@
       return value.replace(/,/g, "");
     }
 
-    // ===== CLICK =====
+
     buttons.forEach(button => {
 
       button.addEventListener("click", () => {
@@ -138,12 +138,12 @@
 
         let rawValue = unformat(display.value);
 
-        // ===== CLEAR =====
+
         if (value === "C") {
           display.value = "0";
         }
 
-        // ===== DELETE (CURSOR) =====
+
         else if (value === "DEL") {
 
           let cursorPos = display.selectionStart;
@@ -159,12 +159,11 @@
           display.setSelectionRange(cursorPos - 1, cursorPos - 1);
         }
 
-        // ===== EQUAL =====
+
         else if (value === "=") {
 
           try {
 
-            // auto multiply fix (IMPORTANT)
             rawValue = rawValue
               .replace(/\)\(/g, ")*(")
               .replace(/(\d)\(/g, "$1*(")
@@ -183,20 +182,27 @@
           }
         }
 
-        // ===== PERCENT =====
+
         else if (value === "%") {
 
           let result = parseFloat(rawValue) / 100;
           display.value = formatNumber(result.toString());
         }
 
-        // ===== NORMAL INPUT =====
+
         else {
 
+
+          if (display.value === "Can't divide by zero") {
+            rawValue = "0";
+          }
+          if (display.value === "Error") {
+            rawValue = "0";
+          }
           let lastChar = rawValue.slice(-1);
           let operators = "+-*/";
 
-          // ===== DOT (only one per number) =====
+
           if (value === ".") {
 
             let parts = rawValue.split(/[+\-*/()]/);
@@ -216,7 +222,7 @@
             }
           }
 
-          // ===== OPERATORS (no repeat) =====
+
           else if (operators.includes(value)) {
 
             if (
@@ -228,7 +234,7 @@
             }
           }
 
-          // ===== NUMBERS =====
+
           else {
 
             if (rawValue === "0") rawValue = value;

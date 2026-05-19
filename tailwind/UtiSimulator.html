@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailwind Utility Simulator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="px-3">
+  <div>
+    <h2 class="font-bold text-xl">Tailwind Utility Simulator</h2>
+    <p class="text-xs">
+      Change the inputs below to see how atomic classes combine to build UIs
+    </p>
+
+    <nav class="fixed top-0 left-0 w-full z-50 bg-gray-500 rounded flex justify-between items-center p-4">
+      <h2 class="text-white font-bold text-xl">MyLogo</h2>
+      <div class="hidden md:flex text-white font-bold gap-8">
+        <a href="dashboard.html">Home</a>
+        <a href="dashboard.html">About</a>
+        <a href="dashboard.html">Contact</a>
+      </div>
+
+      <button id="menuBtn" class="md:hidden text-white text-2xl">
+        ☰
+      </button>
+    </nav>
+
+    <div id="mobileMenu" class="hidden flex-col bg-gray-400 text-white p-4 gap-3 md:hidden rounded">
+      <a href="dashboard.html">🏡Home</a>
+      <a href="dashboard.html">📑About</a>
+      <a href="dashboard.html">✉️Contact</a>
+    </div>
+
+    <div class="gap-2 grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 p-4 text-center text-xl text-white mb-2">
+      <div class="bg-blue-300 ">Feature1</div>
+      <div class="bg-blue-300">Feature2</div>
+      <div class="bg-blue-300 ">Feature3</div>
+    </div>
+
+    <div class="gap-6 grid md:grid-cols-2">
+      <div class="bg-sky-500 p-4 rounded-lg">
+        <h2 class="font-bold text-2xl text-white mb-6 ">Utility Controls</h2>
+        <div class="gap-2 flex flex-col">
+          <div>
+            <label for="Padding(Spacing)" class="text-white">Padding(Spacing)</label>
+            <div>
+              <select class="w-full">
+                <option>Medium(p-8)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="background" class="text-white ">Background Theme(Colors)</label>
+            <div>
+              <select class="w-full">
+                <option>Primary Blue</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="textsize" class="text-white ">Text Size(Typography)</label>
+            <div>
+              <select class="w-full">
+                <option>Large(text-xl)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="corner" class="text-white ">Corner Radius(Borders)</label>
+            <div>
+              <select class="w-full">
+                <option>Square(rouned-none)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="shadow" class="text-white ">Shadow(depth)</label>
+            <div>
+              <select class="w-full">
+                <option>Medium(shadow md)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="bg-gray-300 p-20 rounded-lg">
+          <div class="bg-blue-500  rounded-lg  p-4">
+            <h2>Alex Walker</h2>
+            <p>
+              Full-Stack Web Developer building awesome things with Tailwind CSS.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-black text-green-400 p-9 rounded-lg  mt-[2rem] flex flex-col gap-2">
+          <p>
+            &lt;div class="p-4 bg-blue-500 text-white rounded-xl shadow-lg"&gt;
+            &lt;h2 class="font-bold"&gt;Alex Walker&lt;/h2&gt;
+            &lt;p class="text-sm"&gt;
+            Full-Stack Web Developer
+            &lt;/p&gt;
+
+            &lt;/div&gt;
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="flex gap-4 ml-10 mt-4">
+    <button class="bg-blue-500 text-white p-2 rounded">Submit</button>
+    <a href="dashboard.html" class="bg-white text-blue-900 p-2 rounded">Read More</a>
+    <button class="bg-blue-500 hover:scale-105 active:scale-95 rounded text-white p-2">
+      Hover Me Slowly
+    </button>
+  </div>
+ 
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    menuBtn.addEventListener("click", () => {
+
+      mobileMenu.classList.toggle("hidden");
+      mobileMenu.classList.toggle("flex");
+
+      if (menuBtn.innerHTML === "✕") {
+        menuBtn.innerHTML = "☰";
+      } else {
+        menuBtn.innerHTML = "✕";
+      }
+
+    });
+  </script>
+</body>
+
+</html>
